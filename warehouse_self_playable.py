@@ -24,8 +24,8 @@ def step(position, move):
     new_position[1] = position[1] + moves[move][1]
     points_gained = 0
     if new_position[0] not in [0, 1, 2, 3, 4] or new_position[1] not in [0, 1, 2, 3, 4]:
-        return new_position, -10
-    if grid[new_position[0]][new_position[1]] == ".":
+        return position, -10
+    elif grid[new_position[0]][new_position[1]] == ".":
         points_gained -= 1
     elif grid[new_position[0]][new_position[1]] == "X":
         points_gained -= 10
@@ -35,12 +35,14 @@ def step(position, move):
 
 position = [0, 0]
 points = 0
-for i in range(100):
+i = 0
+while i < 100:
     old_position = position.copy()
     play = input("make your move: ")
     if play == "exit":
         sys.exit()
     if play in moves:
+        i += 1
         new_position, points_gained = step(position, play)
         if points_gained == -1:
             position = new_position.copy()
@@ -51,16 +53,15 @@ for i in range(100):
             printer(grid)
             print("You crashed into an obstacle")
         elif points_gained == 10:
-            points += 0
-            moves_left = 99 - i
-            grid[position[0]][position[1]] = "R"
+            points += 10
+            grid[new_position[0]][new_position[1]] = "R"
             grid[old_position[0]][old_position[1]] = "."
             printer(grid)
             print("Package reached!!")
             print(f"Total points: {points}")
-            print(f"Total moves left: {moves_left}")
+            print(f"Total moves left: {100 - i}")
             sys.exit()
-        print(f"Total moves left: {99 - i}")
+        print(f"Total moves left: {100 - i}")
         points += points_gained
     else:
         print("Invalid command")

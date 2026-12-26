@@ -6,6 +6,22 @@ grid = [[".", ".", ".", ".", "."],
        ["X", ".", ".", "X", "X"],
        [".", "X", ".", ".", "P"]]
 
+memory = [[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+         [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+         [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+         [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+         [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]]
+
+order = {"up": 0,
+         "down": 1,
+         "left": 2,
+         "right": 3,
+         0: "up",
+         1: "down",
+         2: "left",
+         3: "right"}
+
+
 def printer(grid):
     for row in grid:
         for cell in row:
@@ -16,8 +32,8 @@ printer(grid)
 
 moves = {"up": (-1, 0),
          "down": (1, 0),
-         "right": (0, 1),
-         "left": (0, -1)}
+         "left": (0, -1),
+         "right": (0, 1)}
 
 def step(position, move):
     new_position = [0, 0]
@@ -34,6 +50,7 @@ def step(position, move):
         points_gained += 10
     return new_position, points_gained
 
+A = 0.5
 Total_points = 0
 Games_won = 0
 for _ in range(1000):    
@@ -41,8 +58,13 @@ for _ in range(1000):
     points = 0
     i = 0
     while i < 100:
-        move = random.choice(list(moves))
+        chance = random.randint(0, 9)
+        if chance == 0:
+            move = random.choice(list(moves))
+        else:
+            move = order[memory[position[0]][position[1]].index(max(memory[position[0]][position[1]]))]
         new_position, points_gained = step(position, move)
+        memory[position[0]][position[1]][order[move]] = memory[position[0]][position[1]][order[move]] + A*(points_gained + max(memory[new_position[0]][new_position[1]]) - memory[position[0]][position[1]][order[move]]) 
         position = new_position.copy()
         points += points_gained
         i += 1
@@ -53,6 +75,7 @@ for _ in range(1000):
 
 print(f"Games won: {Games_won}")
 print(f"Average points: {Total_points/1000}")
+printer(memory)
 
 
     

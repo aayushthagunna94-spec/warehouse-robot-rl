@@ -1,18 +1,6 @@
 import random
-import copy
 import math
-
-grid = [[".", ".", ".", ".", "."], 
-       [".", "X", "X", ".", "."],
-       [".", ".", ".", ".", "."],
-       ["X", ".", ".", "X", "X"],
-       [".", "X", ".", ".", "P"]]
-
-grid2 = [[".", ".", ".", ".", "."], 
-       [".", ".", ".", ".", "."],
-       [".", "X", "X", ".", "."],
-       ["X", ".", ".", ".", "X"],
-       [".", "X", "X", ".", "P"]]
+import copy
 
 memory = [[[0,0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
          [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
@@ -26,11 +14,6 @@ memory_backup = [[[0,0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 
                 [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
                 [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]]
 
-def memory_cell(position):
-    return memory[position[0]][position[1]]
-def new_memory_cell(new_position): 
-    return memory[new_position[0]][new_position[1]]
-
 order = {"up": 0,
          "down": 1,
          "left": 2,
@@ -40,17 +23,16 @@ order = {"up": 0,
          2: "left",
          3: "right"}
 
-
-def printer(grid):
-    for row in grid:
-        for cell in row:
-            print(f"{cell} ", end="")
-        print()
-
 moves = {"up": (-1, 0),
          "down": (1, 0),
          "left": (0, -1),
          "right": (0, 1)}
+
+def memory_cell(position):
+    return memory[position[0]][position[1]]
+
+def new_memory_cell(new_position): 
+    return memory[new_position[0]][new_position[1]]
 
 def step(position, move, map):
     new_position = [0, 0]
@@ -65,12 +47,13 @@ def step(position, move, map):
         points_gained -= 10
     else:
         points_gained += 10
+    if points_gained == -10:
+        new_position = position.copy()
     return new_position, points_gained
 
-def Qlearning(algorithm, grid):
-    A = 0.5
+def Qlearning(algorithm, grid, n, A):
     point_list = []
-    for _ in range(500):    
+    for _ in range(n):    
         position = [0, 0]
         points = 0
         i = 0
@@ -104,28 +87,19 @@ def softmax(position):
     move = random.choices(list(moves), weights = prob, k = 1)[0]
     return move
 
-def recovery_game(points_list):
-    i = 0
-    j = 10
-    while j <= len(points_list):
-        total = sum(points_list[i:j])
-        avg = total/10
-        if avg > -5:
-            break
-        i += 1
-        j += 1
-    return j
+def explain_epsilon_greedy(position, crash, epsilon = 0.10):
+    moves = ["up", "down", "left", "right"]
+    for place, move in crash:
+            if place == position:
+                moves.remove(move)
+    if random.random() < epsilon:
+        move = random.choice(moves)
+        reason = "Randomly exploring possibilities"
+    else:
+        move = max(moves, key= lambda m: memory_cell(position)[order[m]])
+        reason = "Choosing the available move with the highest score in memory"
+    return move, reason
 
-def avg_recovery(algorithm):
+def clean_memory():
     global memory
-    recovery = []
-    for i in range(100):
-        algorithm1 = Qlearning(algorithm, grid)
-        algorithm2 = Qlearning(algorithm, grid2)
-        game = recovery_game(algorithm2)
-        recovery.append(game)
-        memory = copy.deepcopy(memory_backup)
-    return sum(recovery)/100
-
-print (avg_recovery(epsilon_greedy), avg_recovery(greedy), avg_recovery(softmax))
-
+    memory = copy.deepcopy(memory_backup)

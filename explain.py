@@ -1,5 +1,5 @@
 from maps import grid1, grid2, visual1, visual2, visual_generator, printer
-from agent import memory, memory_backup, memory_cell, new_memory_cell, order, step, explain_epsilon_greedy, Qlearning, epsilon_greedy
+from agent import memory_cell, new_memory_cell, order, step, explain_epsilon_greedy, Qlearning, epsilon_greedy, clean_memory
 import copy
 
 
@@ -51,13 +51,13 @@ def game(algorithm, grid, filename, visual):
         position = new_position.copy()
         i+=1
 
-training = Qlearning(epsilon_greedy, grid1, 500, 0.5)
-trained_memory = copy.deepcopy(memory)
+Qlearning(epsilon_greedy, grid1, 500, 0.5)
 
 file_writer("explain_grid1", visual1)
 game(explain_epsilon_greedy, grid1, "explain_grid1", visual1)
 
-memory = copy.deepcopy(trained_memory)
+clean_memory()
+Qlearning(epsilon_greedy, grid1, 500, 0.5)
 
 file_writer("explain_grid2", visual2)
 game(explain_epsilon_greedy, grid2, "explain_grid2", visual2)

@@ -1,0 +1,25 @@
+Average steps needed to solve the second grid for different parameters: 
+
+COST OF ONE STEP: -1
+blank memory = 104.82
+trained memory with learning rate 0.2 = 503.36
+trained memory with learning rate 0.5 = 244.28
+trained memory with learning rate 1 = 182.54
+
+COST OF ONE STEP: -5
+blank memory = 113.84
+trained memory with learning rate 0.2 = 154.29
+trained memory with learning rate 0.5 = 90.57
+trained memory with learning rate 1 = 79.43
+
+COST OF ONE STEP: -7
+blank memory = 113.23
+trained memory with learning rate 0.2 = 137.91
+trained memory with learning rate 0.5 = 78.41
+trained memory with learning rate 1 = 53.62
+
+COST OF ONE STEP: -9
+blank memory = 110.33
+trained memory with learning rate 0.2 = 121.21
+trained memory with learning rate 0.5 = 75.0
+trained memory with learning rate 1 = 51.9

@@ -8,10 +8,10 @@ assignment = {"visual1": visual1,
 def game_engine():
     while True:
         visual = input("Which map would you like to play in? ")
-        if visual != "visual1" and visual != "visual2":
-            print("That map doesnt exist")
-        elif visual == "exit":
+        if visual == "exit":
             sys.exit()
+        elif visual != "visual1" and visual != "visual2":
+            print("That map doesnt exist")
         else:
             visual = assignment[visual]
             break

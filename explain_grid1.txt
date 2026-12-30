@@ -6,12 +6,12 @@ X..XX
 .X..P
 performing move 1
 Current position: [0, 0]
-retrieving memory for scores of different moves: up(-7.000022609093351), down(3.0), left(-7.000002861022955), right(0.9577186238020658)
+retrieving memory for scores of different moves: up(-7.000002684220835), down(3.0), left(-6.99951172138159), right(0.9769648239016533)
 choosen move: down
 reason: Choosing the available move with the highest score in memory
 landed on an empty position, new position: [1, 0]
 Changed memory taking this experience into account
-New scores in memory for differnt moves in position[0, 0]: up(-7.000022609093351), down(3.0), left(-7.000002861022955), right(0.9577186238020658)
+New scores in memory for differnt moves in position[0, 0]: up(-7.000002684220835), down(3.0), left(-6.99951172138159), right(0.9769648239016533)
 new state: 
 .....
 RXX..
@@ -20,12 +20,12 @@ X..XX
 .X..P
 performing move 2
 Current position: [1, 0]
-retrieving memory for scores of different moves: up(1.999976121689447), down(4.0), left(-6.000032424926758), right(-5.9990234375)
+retrieving memory for scores of different moves: up(1.9865696429488862), down(4.0), left(-6.0237274169921875), right(-6.000103697180748)
 choosen move: down
 reason: Choosing the available move with the highest score in memory
 landed on an empty position, new position: [2, 0]
 Changed memory taking this experience into account
-New scores in memory for differnt moves in position[1, 0]: up(1.999976121689447), down(4.0), left(-6.000032424926758), right(-5.9990234375)
+New scores in memory for differnt moves in position[1, 0]: up(1.9865696429488862), down(4.0), left(-6.0237274169921875), right(-6.000103697180748)
 new state: 
 .....
 .XX..
@@ -34,12 +34,12 @@ X..XX
 .X..P
 performing move 3
 Current position: [2, 0]
-retrieving memory for scores of different moves: up(2.9999523386359215), down(-5.003051757812822), left(-5.000011560817256), right(5.0)
+retrieving memory for scores of different moves: up(2.9998890790525365), down(-5.000000000000031), left(-5.0033416748046875), right(5.0)
 choosen move: right
 reason: Choosing the available move with the highest score in memory
 landed on an empty position, new position: [2, 1]
 Changed memory taking this experience into account
-New scores in memory for differnt moves in position[2, 0]: up(2.9999523386359215), down(-5.003051757812822), left(-5.000011560817256), right(5.0)
+New scores in memory for differnt moves in position[2, 0]: up(2.9998890790525365), down(-5.000000000000031), left(-5.0033416748046875), right(5.0)
 new state: 
 .....
 .XX..
@@ -48,12 +48,12 @@ X..XX
 .X..P
 performing move 4
 Current position: [2, 1]
-retrieving memory for scores of different moves: up(-4.021661761682481), down(5.9896559444415605), left(3.999996511281008), right(6.0)
+retrieving memory for scores of different moves: up(-4.0002441406250036), down(5.9967880531140825), left(3.9995809044978614), right(6.0)
 choosen move: right
 reason: Choosing the available move with the highest score in memory
 landed on an empty position, new position: [2, 2]
 Changed memory taking this experience into account
-New scores in memory for differnt moves in position[2, 1]: up(-4.021661761682481), down(5.9896559444415605), left(3.999996511281008), right(6.0)
+New scores in memory for differnt moves in position[2, 1]: up(-4.0002441406250036), down(5.9967880531140825), left(3.9995809044978614), right(6.0)
 new state: 
 .....
 .XX..
@@ -62,12 +62,12 @@ X..XX
 .X..P
 performing move 5
 Current position: [2, 2]
-retrieving memory for scores of different moves: up(-3.000030517578125), down(7.0), left(4.999607979690506), right(4.971923271687672)
+retrieving memory for scores of different moves: up(-3.007812507131341), down(7.0), left(4.998098373001051), right(4.979889337536206)
 choosen move: down
 reason: Choosing the available move with the highest score in memory
 landed on an empty position, new position: [3, 2]
 Changed memory taking this experience into account
-New scores in memory for differnt moves in position[2, 2]: up(-3.000030517578125), down(7.0), left(4.999607979690506), right(4.971923271687672)
+New scores in memory for differnt moves in position[2, 2]: up(-3.007812507131341), down(7.0), left(4.998098373001051), right(4.979889337536206)
 new state: 
 .....
 .XX..
@@ -76,12 +76,12 @@ X.RXX
 .X..P
 performing move 6
 Current position: [3, 2]
-retrieving memory for scores of different moves: up(5.992369262028712), down(8.0), left(5.997005737907581), right(-2.0015182495117188)
+retrieving memory for scores of different moves: up(5.970703124999711), down(8.0), left(5.923028160076706), right(-2.0029296875)
 choosen move: down
 reason: Choosing the available move with the highest score in memory
 landed on an empty position, new position: [4, 2]
 Changed memory taking this experience into account
-New scores in memory for differnt moves in position[3, 2]: up(5.992369262028712), down(8.0), left(5.997005737907581), right(-2.0015182495117188)
+New scores in memory for differnt moves in position[3, 2]: up(5.970703124999711), down(8.0), left(5.923028160076706), right(-2.0029296875)
 new state: 
 .....
 .XX..
@@ -90,21 +90,49 @@ X..XX
 .XR.P
 performing move 7
 Current position: [4, 2]
-retrieving memory for scores of different moves: up(6.9920654296875), down(-1.0078125), left(-1.0000610351574206), right(9.0)
+retrieving memory for scores of different moves: up(6.999750925926062), down(-1.0008239746093766), left(-1.0009777508676052), right(9.0)
+choosen move: up
+reason: Randomly exploring possibilities
+landed on an empty position, new position: [3, 2]
+Changed memory taking this experience into account
+New scores in memory for differnt moves in position[4, 2]: up(7.0), down(-1.0008239746093766), left(-1.0009777508676052), right(9.0)
+new state: 
+.....
+.XX..
+.....
+X.RXX
+.X..P
+performing move 8
+Current position: [3, 2]
+retrieving memory for scores of different moves: up(5.970703124999711), down(8.0), left(5.923028160076706), right(-2.0029296875)
+choosen move: down
+reason: Choosing the available move with the highest score in memory
+landed on an empty position, new position: [4, 2]
+Changed memory taking this experience into account
+New scores in memory for differnt moves in position[3, 2]: up(5.970703124999711), down(8.0), left(5.923028160076706), right(-2.0029296875)
+new state: 
+.....
+.XX..
+.....
+X..XX
+.XR.P
+performing move 9
+Current position: [4, 2]
+retrieving memory for scores of different moves: up(7.0), down(-1.0008239746093766), left(-1.0009777508676052), right(9.0)
 choosen move: right
 reason: Choosing the available move with the highest score in memory
 landed on an empty position, new position: [4, 3]
 Changed memory taking this experience into account
-New scores in memory for differnt moves in position[4, 2]: up(6.9920654296875), down(-1.0078125), left(-1.0000610351574206), right(9.0)
+New scores in memory for differnt moves in position[4, 2]: up(7.0), down(-1.0008239746093766), left(-1.0009777508676052), right(9.0)
 new state: 
 .....
 .XX..
 .....
 X..XX
 .X.RP
-performing move 8
+performing move 10
 Current position: [4, 3]
-retrieving memory for scores of different moves: up(-0.00244140625), down(-0.00030994415283203125), left(7.991455078125), right(10.0)
+retrieving memory for scores of different moves: up(-0.00030517578579969395), down(-0.0006103515670830006), left(7.98291015625), right(10.0)
 choosen move: right
 reason: Choosing the available move with the highest score in memory
 Reached the package

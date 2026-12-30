@@ -34,7 +34,7 @@ def memory_cell(position):
 def new_memory_cell(new_position): 
     return memory[new_position[0]][new_position[1]]
 
-def step(position, move, map):
+def step(position, move, map, a = 1):
     new_position = [0, 0]
     new_position[0] = position[0] + moves[move][0]
     new_position[1] = position[1] + moves[move][1]
@@ -42,7 +42,7 @@ def step(position, move, map):
     if new_position[0] not in [0, 1, 2, 3, 4] or new_position[1] not in [0, 1, 2, 3, 4]:
         return position, -10
     elif map[new_position[0]][new_position[1]] == ".":
-        points_gained -= 1
+        points_gained -= a
     elif map[new_position[0]][new_position[1]] == "X":
         points_gained -= 10
     else:

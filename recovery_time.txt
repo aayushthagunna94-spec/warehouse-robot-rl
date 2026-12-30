@@ -1,0 +1,4 @@
+Recovery Times: 
+epsilon-greedy = 15.74
+Greedy = 13.0
+Softmax = 13.95
